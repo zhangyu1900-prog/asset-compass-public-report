@@ -200,6 +200,21 @@
           "review_status": "模型跟踪，无需人工确认"
         },
         {
+          "asset_name": "棕榈油",
+          "contract": "P2701.DCE",
+          "action": "开空",
+          "direction": "空头",
+          "target_lots": -1,
+          "delta_lots": -1,
+          "reference_price": 8425.0,
+          "stop_price": 8525.0,
+          "planned_margin": 10110.0,
+          "planned_max_loss": 1000.0,
+          "confidence": "中",
+          "invalidation": "综合信号分数高于40时退出空头；MA20开仓确认通过：收盘<MA20且MA20不高于5个交易日前",
+          "review_status": "模型跟踪，无需人工确认"
+        },
+        {
           "asset_name": "精对苯二甲酸期货",
           "contract": "TA2701.ZCE",
           "action": "等待",
@@ -242,21 +257,6 @@
           "planned_max_loss": 0.0,
           "confidence": "中",
           "invalidation": "信号未达到开仓阈值，保持空仓",
-          "review_status": "模型跟踪，无需人工确认"
-        },
-        {
-          "asset_name": "棕榈油",
-          "contract": "P2701.DCE",
-          "action": "等待",
-          "direction": "空仓",
-          "target_lots": 0,
-          "delta_lots": 0,
-          "reference_price": 8425.0,
-          "stop_price": null,
-          "planned_margin": 0.0,
-          "planned_max_loss": 0.0,
-          "confidence": "中",
-          "invalidation": "方向信号成立，但组合总风险或保证金预算不足一手；MA20开仓确认通过：收盘<MA20且MA20不高于5个交易日前",
           "review_status": "模型跟踪，无需人工确认"
         },
         {
@@ -863,8 +863,8 @@
         "total_return": 0.048718180000000055,
         "period_return": -0.0019034599743956715,
         "observed_max_drawdown": -0.020505378893884707,
-        "etf_weight": 0.866859109388951,
-        "futures_weight": 0.13314089061104897,
+        "etf_weight": 0.767112358947215,
+        "futures_weight": 0.232887641052785,
         "curve": [
           {
             "date": "2026-09-04",
@@ -942,8 +942,16 @@
         "futures_realized_contribution": 0.051272727272727275,
         "futures_unrealized_contribution": -0.0023636363636363638,
         "futures_fee_contribution": 0.00019090909090909092,
+        "external_funding": [
+          {
+            "effective_at": "2026-12-04T22:01:49.310536+08:00",
+            "amount": 15000.0,
+            "destination": "期货模拟账户"
+          }
+        ],
+        "contributed_capital": 125000.0,
         "migration_note": "2026-09-13统一展示修订：以原模型预算11万元为总账户初始资金；ETF于9月11日首次建账前的10万元作为未投入资金、收益按0计。已核验ETF无模拟成交。保留内部额度，不补造历史成交，不拼接旧信号收益。",
-        "scope": "统一总账户；ETF与期货保留内部额度；无外部资金流；仅周度观测"
+        "scope": "统一模拟账户，外部入金按入金时总账户单位净值增发份额，按周观测"
       },
       "account_activity": [],
       "reviews": [],
@@ -1136,6 +1144,15 @@
         "value": 668.25,
         "weekly_observations": 62,
         "roll_count": 3
+      },
+      "capital_revision": {
+        "effective_at": "2026-12-04T22:01:49.310536+08:00",
+        "decision_recorded_at": "2026-12-04T22:13:02.502753+08:00"
+      },
+      "presentation_revision": {
+        "date": "2026-12-04",
+        "title": "模拟资金与期货分配规则修订",
+        "summary": "北京时间 2026-12-04 22:01:49，期货追加模拟本金 15,000 元至 25,000 元，ETF 本金 100,000 元。期货组合风险预算调至 3,000 元，先保留已有仓位，再为达标品种各分配一手。修订指令于 22:13:02 生成。玻璃续持多单、纯碱拟开多、棕榈油拟开空，各一手。本次使用已收完的 12 月 4 日日线。三条指令最早使用 12 月 8 日交易日的日线开盘，对应 12 月 7 日夜盘；实际模拟手数按届时开盘价格、费用及风险余额核定。"
       }
     },
     {
